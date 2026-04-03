@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohsin Ali | Premium Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+
+body{background:#0f172a;color:#fff;transition:0.3s}
+
+/* Light Mode */
+body.light{background:#f8fafc;color:#000}
+body.light .card{background:#fff;color:#000}
+
+/* Navbar */
+nav{
+position:fixed;top:0;width:100%;
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 40px;background:rgba(15,23,42,0.9);
+z-index:1000
+}
+nav ul{display:flex;gap:20px;list-style:none}
+nav a{color:#fff;text-decoration:none;font-size:14px}
+nav a:hover{color:#38bdf8}
+
+/* Hamburger */
+.menu{display:none;cursor:pointer}
+
+/* Hero */
+header{
+height:100vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center
+}
+header h1{font-size:3.5rem}
+header span{color:#38bdf8}
+header p{color:#94a3b8;margin:10px 0}
+
+.btn{
+padding:12px 25px;background:#38bdf8;color:#000;
+border-radius:8px;text-decoration:none;font-weight:bold;
+display:inline-block;margin:10px;transition:0.3s
+}
+.btn:hover{transform:scale(1.05)}
+
+section{padding:80px 20px;max-width:1100px;margin:auto}
+h2{text-align:center;margin-bottom:40px}
+
+.grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px
+}
+
+.card{
+background:#1e293b;padding:25px;border-radius:15px;
+text-align:center;transition:0.4s;opacity:0;transform:translateY(40px)
+}
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-10px)}
+
+/* Footer */
+footer{text-align:center;padding:20px;background:#020617}
+
+/* Mobile */
+@media(max-width:768px){
+nav ul{display:none;flex-direction:column;background:#0f172a;position:absolute;top:60px;right:0;width:200px;padding:20px}
+nav ul.active{display:flex}
+.menu{display:block;color:#fff}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+<h2>Mohsin</h2>
+<div class="menu" onclick="toggleMenu()">☰</div>
+<ul id="navLinks">
+<li><a href="#">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- Hero -->
+<header>
+<h1>Hi, I'm <span>Mohsin Ali</span></h1>
+<p>Frontend Web Developer building modern websites</p>
+<a href="#projects" class="btn">View Projects</a>
+<a href="#" class="btn">Download CV</a>
+<button class="btn" onclick="toggleTheme()">Toggle Theme</button>
+</header>
+
+<!-- About -->
+<section id="about">
+<h2>About Me</h2>
+<p style="text-align:center;max-width:700px;margin:auto;color:#94a3b8">
+Passionate web developer skilled in creating responsive and interactive websites using modern technologies.
+</p>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+<h2>Skills</h2>
+<div class="grid">
+<div class="card">HTML</div>
+<div class="card">CSS</div>
+<div class="card">JavaScript</div>
+<div class="card">Responsive Design</div>
+</div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+<h2>Projects</h2>
+<div class="grid">
+<div class="card">
+<h3>Emoji Project</h3>
+<p>Interactive emoji API project</p>
+<a href="https://eclectic-tulumba-f7d3e0.netlify.app/" target="_blank">Live Demo</a>
+</div>
+
+<div class="card">
+<h3>Phone Catalog</h3>
+<p>Search phones with modern UI</p>
+<a href="https://merry-pika-5b9fddmohsinali30-03-26.netlify.app/" target="_blank">Live Demo</a>
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+<h2>Contact</h2>
+<p style="text-align:center">mohsinali38655@gmail.com</p>
+</section>
+
+<footer>
+<p>© 2026 Mohsin Ali</p>
+</footer>
+
+<script>
+
+// Mobile Menu
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("active")
+}
+
+// Theme Toggle
+function toggleTheme(){
+document.body.classList.toggle("light")
+}
+
+// Scroll Animation
+const cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+cards.forEach(card=>{
+const top=card.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+card.classList.add('show');
+}
+})
+})
+
+</script>
+
+</body>
+</html>
